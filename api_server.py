@@ -4,8 +4,8 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-from .chatbot_service import ChatbotService
-from .config import APP_HOST, APP_PORT
+from chatbot_service import ChatbotService
+from config import APP_HOST, APP_PORT
 
 
 class ElcaAIHandler(BaseHTTPRequestHandler):

@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from .config import DATA_PATH, THRESHOLDS
+from config import DATA_PATH, THRESHOLDS
 
 
 def _parse_time(value: str) -> datetime:
@@ -32,6 +32,11 @@ class HealthDataProvider:
         self.data_path = data_path
 
     def load(self) -> dict[str, Any]:
+        # Health data is optional in the deployed agent. When no local mock
+        # file is present, return an empty dataset so fallback responses still
+        # work instead of crashing the request.
+        if not self.data_path.exists():
+            return {}
         with self.data_path.open("r", encoding="utf-8") as file:
             return json.load(file)
 

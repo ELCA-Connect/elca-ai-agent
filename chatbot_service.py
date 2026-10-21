@@ -3,10 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from time import perf_counter
 
-from .config import LLM_PROVIDER
-from .health_data import HealthDataProvider
-from .prompt_builder import build_chat_messages
-from .qwen_client import QwenClient, QwenClientError
+from config import LLM_PROVIDER
+from health_data import HealthDataProvider
+from prompt_builder import build_chat_messages
+from qwen_client import QwenClient, QwenClientError
 
 
 @dataclass
@@ -44,11 +44,14 @@ class ChatbotService:
         if not clean_message:
             return self._response("Ban hay nhap cau hoi ve tinh trang suc khoe.", "local_fallback", None, patient_id, started)
 
-        fallback = self.health_data.local_answer(clean_message, patient_id, hours)
+        # Health data integration is intentionally bypassed for this version.
+        # The provider stays injectable so the backend/data source can be
+        # connected later without changing the API contract.
+        fallback = "Hien chua co du lieu suc khoe de phan tich. Vui long thu lai sau khi he thong ket noi du lieu."
         if self.provider != "qwen" or not self.qwen_client.is_configured:
             return self._response(fallback, "local_fallback", None, patient_id, started)
 
-        context = self.health_data.compact_context(patient_id, hours)
+        context: dict = {}
         messages = build_chat_messages(clean_message, fallback, context)
         try:
             answer = self.qwen_client.chat(messages)

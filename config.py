@@ -29,7 +29,7 @@ QWEN_MODEL = os.getenv("QWEN_MODEL", "qwen-plus")
 QWEN_BASE_URL = os.getenv("QWEN_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
 QWEN_TIMEOUT_SECONDS = int(os.getenv("QWEN_TIMEOUT_SECONDS", "8"))
 QWEN_MAX_TOKENS = int(os.getenv("QWEN_MAX_TOKENS", "350"))
-APP_HOST = os.getenv("APP_HOST", "127.0.0.1")
+APP_HOST = os.getenv("APP_HOST", "0.0.0.0")
 APP_PORT = int(os.getenv("PORT", os.getenv("APP_PORT", "8000")))
 
 THRESHOLDS = {

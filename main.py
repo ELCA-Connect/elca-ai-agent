@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from .chatbot_service import ChatbotService
+from chatbot_service import ChatbotService
 
 
 def build_parser() -> argparse.ArgumentParser:
